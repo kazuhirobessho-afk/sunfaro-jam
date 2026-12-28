@@ -1,5 +1,0 @@
-{ let f; const P = [['見本A', ['サックス']], ['見本B', ['ピアノ', 'ボーカル']], ['見本C', ['ボーカル']], ['見本D', ['ドラム']], ['見本E', ['ベース']], ['見本B', ['ギター']], ['見本F', ['トランペット', 'パーカッション']]].map(([name, instruments], i) => ({ id: 'p' + i, no: i + 1, name, instruments, left: i === 6 }));
-const s = { ready: true, open: true, events: [{ id: 'e', name: '12/28 見え方の確認' }], eventId: 'e', people: P, rounds: [{ id: 'r1', at: '2026-12-28T01:10:00Z', members: ['p0', 'p1', 'p3', 'p4'] }] };
-const go = () => f(JSON.parse(JSON.stringify(s)));
-const url = new URL('./', location.href).href;
-JamUI.start(document.getElementById('root'), { subscribe(x) { f = x; go(); }, async startRound(id, members) { s.rounds.push({ id, at: new Date().toISOString(), members }); go(); }, async undoRound(id) { s.rounds = s.rounds.filter(r => r.id !== id); go(); }, async setOpen(o) { s.open = o; go(); }, async updatePerson(id, p) { Object.assign(s.people.find(x => x.id === id), p); go(); } }, { qr: { url, svg: () => { const q = qrcode(0, 'M'); q.addData(url); q.make(); return q.createSvgTag({ cellSize: 8, margin: 32, scalable: true }); } } }); }
