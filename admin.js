@@ -17,7 +17,7 @@ async function enter() {
     const r = await jamCall('jam_admin_login', { passcode: key });
     if (r.ok) { token = r.token; ls.set('jam.token', token); open(); }
     else gate(r.code === 'wait' ? 'いまは入れません。10分ほど待って、もう一度押してください。' : 'このリンクは使えなくなっています。新しいリンクで開いてください。', r.code === 'wait');
-  } catch { gate('電波が弱いようです。もう一度押してください。', true); }
+  } catch (e) { gate(/^http/.test(e && e.message) ? 'アプリの側で問題が起きています。もう一度押してもだめなら、Claudeに知らせてください。' : '電波が弱いようです。もう一度押してください。', true); }
   entering = false;
 }
 $('gGo').onclick = enter;

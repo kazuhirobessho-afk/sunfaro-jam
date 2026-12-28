@@ -13,7 +13,7 @@ function form() {
   $('name').value = last && last.name || ''; get = JamUI.instrumentPicker($('inst'), 'other', last && Array.isArray(last.instruments) ? last.instruments : []);
   $('send').textContent = me ? '直す' : '受付する'; $('err').textContent = ''; only('form');
 }
-function done(m) { me = m; store.set('jam.last', JSON.stringify({ name: m.name, instruments: m.instruments })); $('no').textContent = m.no; $('meN').textContent = m.name + 'さん'; $('meI').textContent = m.instruments.join('・'); only('done'); }
+function done(m) { me = m; store.set('jam.last', JSON.stringify({ name: m.name, instruments: m.instruments })); $('no').textContent = m.no; $('meN').textContent = m.name; $('meI').textContent = m.instruments.join('・'); only('done'); }
 async function load() {
   only('load');
   try {
@@ -30,7 +30,7 @@ async function send(another) {
   try {
     const r = await jamCall('jam_register', { device, name, instruments, another });
     if (r.ok) done(r.me);
-    else if (r.code === 'same_name') { $('sameT').textContent = `「${name}」さんの受付がもうあります`; only('same'); }
+    else if (r.code === 'same_name') { $('sameT').textContent = `「${name}」の受付がもうあります`; only('same'); }
     else if (r.code === 'closed') message(TEXT.closed);
     else { $('err').textContent = TEXT[r.code] || NET; only('form'); }
   } catch { $('err').textContent = NET; only('form'); }

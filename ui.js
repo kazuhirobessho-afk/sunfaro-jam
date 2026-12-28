@@ -272,7 +272,7 @@ function start(root, store, opts = {}) {
     const [ok, msg] = await run(() => id ? store.updatePerson(id, { name, instruments }) : store.addPerson({ id: newId, name, instruments }));
     b.disabled = false;
     if (!ok) { $('pErr').textContent = msg; return; }
-    newId = null; hide($('dPerson')); toast(id ? '直しました' : `${name}さんを足しました`);
+    newId = null; hide($('dPerson')); toast(id ? '直しました' : `「${name}」を足しました`);
   };
   $('pLeft').onclick = async () => {
     const p = st.people.find(x => x.id === editing); if (!p) return;
@@ -281,7 +281,7 @@ function start(root, store, opts = {}) {
   $('pDel').onclick = async () => {
     const p = st.people.find(x => x.id === editing); if (!p) return;
     hide($('dPerson'));
-    if (!await ask(`${p.name}さんを消しますか？`, '名簿から消えます。元には戻せません。', '消す')) return;
+    if (!await ask(`「${p.name}」を消しますか？`, '名簿から消えます。元には戻せません。', '消す')) return;
     const [ok, msg] = await run(() => store.removePerson(p.id)); toast(ok ? '消しました' : msg);
   };
 
