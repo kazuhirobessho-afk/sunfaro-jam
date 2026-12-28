@@ -6,12 +6,6 @@
 <div id="root"></div>
 <main id="gate" class="wrap first" hidden>
   <h1>ジャムセッション管理</h1>
-  <form id="gForm" class="first" style="padding:0" novalidate>
-    <p id="gText"></p>
-    <input type="text" name="username" autocomplete="username" value="ジャム管理者" hidden>
-    <label for="gPass">合言葉<input type="password" id="gPass" maxlength="72"></label>
-    <label for="gPass2" id="gL2">合言葉をもう一度<input type="password" id="gPass2" maxlength="72" autocomplete="new-password"></label>
-    <p class="err" id="gErr" role="alert"></p><button class="main" type="submit" id="gGo"></button>
-  </form>
+  <p id="gText" role="status"></p><button class="main" id="gGo" hidden>もう一度</button>
 </main>
 <script src="config.js"></script><script src="api.js"></script><script src="qrcode.js"></script><script src="ui.js"></script><script src="admin.js"></script></body></html>
